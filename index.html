@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> feliz vida amor ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.password-screen{
+position:absolute;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 25px 50px rgba(0,0,0,.25);
+text-align:center;
+}
+
+input{
+padding:10px;
+border-radius:10px;
+border:1px solid #ccc;
+margin-top:10px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:#ff1e4d;
+}
+
+.card{
+position:absolute;
+width:95%;
+max-width:520px;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 25px 50px rgba(0,0,0,.25);
+text-align:center;
+display:none;
+overflow-y:auto;
+max-height:90vh;
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px)}
+to{opacity:1; transform:translateY(0)}
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:36px;
+color:#ff4d6d;
+margin-bottom:15px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:12px;
+aspect-ratio:1/1;
+object-fit:cover;
+transition:.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.08);
+}
+
+.love-btn{
+margin-top:20px;
+padding:15px 25px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+.heart{
+position:absolute;
+pointer-events:none;
+background-color: #ff3366;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:translate(0,0) scale(1); opacity:}
+100%{transform:translate(var(--x), var(--y)) scale(1.6); opacity:0}
+}
+
+iframe{
+margin-top:25px;
+border-radius:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="password-screen" id="senhaTela">
+<h2>Digite a senha momoh 💌</h2>
+<input type="password" id="senhaInput" placeholder="Senha secreta">
+<br>
+<button onclick="verificarSenha()">Entrar</button>
+</div>
+
+<div class="card" id="carta">
+<h1>Feliz aniversário minha Princesa ❤️</h1>
+
+<p><strong>22/02/2026</strong> uma das data mais importantes da minha vida</p><br>
+
+<p>feliz aniversário meu amorr, muitos anos de vida, que Deus te abençoe amor, e saiba que sempre que você precisar vou estar aki pra vc e por vc tabom? te desejo todas as coisas boas possíveis nesse mundo, nada de mal, vc merece tudo de melhor princesa, vc é uma garota maravilhosa eu amo seu jeito, seu cabelo, seu olhinhos, sua bochecha meu Deus QUE PERFEIÇÃO DE MULHER 😍 eu amo tudo em vc meu amor, vc e perfeita aos meus olhos, eu odeio quando vc se chama de feia e diz q precisa melhorar. p mim, tipo, voce é a melhor pessoa que eu conheci nesse mundo todo, obg por estar comigo sempre, eu oro por voce todos os dias antes de dormir, creio eu q vc sabe Há 🥰 espero q nada e ninguém tente nos afastar, quero te fazer amada, quero fazer voce feliz e quero q vc saiba q eu amo lhe amar 🤍</p>
+
+
+<button class="love-btn" onclick="explodirCoracoes(event)">EU TE AMO 💖</button>
+
+<iframe id="musica" width="100%" height="200"
+src=""
+title="Amor Puro - Djavan"
+allow="autoplay; encrypted-media"
+allowfullscreen>
+</iframe>
+
+</div>
+
+<script>
+function verificarSenha(){
+const senha = document.getElementById('senhaInput').value;
+if(senha === "feliz vida"){
+document.getElementById('senhaTela').style.display='none';
+document.getElementById('carta').style.display='block';
+document.getElementById('musica').src="https://open.spotify.com/embed/track/3PlKQNlbL4767rND3HnqSI?utm_source=generator";
+}else{
+alert("ops 💔");
+}
+}
+
+function explodirCoracoes(e){
+for(let i=0;i<30;i++){
+const heart=document.createElement('div');
+heart.classList.add('heart');
+heart.innerHTML='❤';
+heart.style.left=e.clientX+'px';
+heart.style.top=e.clientY+'px';
+heart.style.setProperty('--x',(Math.random()*400-200)+'px');
+heart.style.setProperty('--y',(Math.random()*400-200)+'px');
+heart.style.fontSize=(15+Math.random()*25)+'px';
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),1000);
+}
+}
+</script>
+
+</body>
+</html>
